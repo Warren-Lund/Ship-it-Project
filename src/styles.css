@@ -70,29 +70,41 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-destructive-soft: var(--destructive-soft);
+  --shadow-paper: var(--paper-shadow);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --radius: 0.875rem;
+  --background: oklch(0.972 0.016 88);
+  --foreground: oklch(0.23 0.03 165);
+  --card: oklch(0.992 0.008 88);
+  --card-foreground: oklch(0.23 0.03 165);
+  --popover: oklch(0.992 0.008 88);
+  --popover-foreground: oklch(0.23 0.03 165);
+  --primary: oklch(0.37 0.075 162);
+  --primary-foreground: oklch(0.975 0.016 88);
+  --secondary: oklch(0.935 0.025 88);
+  --secondary-foreground: oklch(0.27 0.04 165);
+  --muted: oklch(0.94 0.02 88);
+  --muted-foreground: oklch(0.47 0.03 160);
+  --accent: oklch(0.82 0.14 80);
+  --accent-foreground: oklch(0.25 0.04 70);
+  --destructive: oklch(0.52 0.17 28);
+  --destructive-foreground: oklch(0.98 0.01 88);
+  --success: oklch(0.5 0.12 150);
+  --success-foreground: oklch(0.98 0.01 88);
+  --success-soft: oklch(0.94 0.05 150);
+  --destructive-soft: oklch(0.94 0.04 28);
+  --border: oklch(0.88 0.025 88);
+  --input: oklch(0.84 0.03 88);
+  --ring: oklch(0.37 0.075 162);
+  --paper-shadow: 0 1px 0 oklch(0.88 0.025 88), 0 14px 30px -18px color-mix(in oklab, var(--primary) 35%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -152,5 +164,13 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
   }
 }

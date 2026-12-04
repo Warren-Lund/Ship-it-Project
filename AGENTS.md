@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- AI calls live only in `src/lib/study.server.ts` and go through `@lovable.dev/ai-gateway` streaming; why: one place for prompts, model choice and error mapping.
+- Server functions return `ActionResult` (`{ ok, error }`) for recoverable failures instead of throwing; why: the UI shows the message as a toast.
+- Uploaded files are turned into text in the browser (`src/lib/extract-file.ts`), and only text is sent and stored; why: keeps uploads small and the server free of file parsers.
+- A reloaded question that was already answered is kept with `replaced = true`, never deleted; why: the session score must count every answer.
+- Reads use the browser Lovable Cloud client via `src/lib/study-queries.ts`; writes that need AI use server functions in `src/lib/study.functions.ts`.
+- Signed-in pages live under `src/routes/_authenticated/`; the signed-in home is `/dashboard`.
