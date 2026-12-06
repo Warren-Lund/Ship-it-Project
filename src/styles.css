@@ -8,6 +8,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "katex/dist/katex.min.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -173,4 +174,22 @@
     font-family: var(--font-display);
     letter-spacing: -0.01em;
   }
+}
+
+/* Maths in questions: larger than the surrounding text so symbols are easy to read. */
+.math-inline .katex {
+  font-size: 1.35em;
+}
+.math-block {
+  display: block;
+  margin: 0.6rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+.math-block .katex {
+  font-size: 1.7em;
+}
+.math-block .katex-display {
+  margin: 0;
 }

@@ -34,6 +34,7 @@ use the editor.
 - AI calls live only in `src/lib/study.server.ts` and go through `@lovable.dev/ai-gateway` streaming; why: one place for prompts, model choice and error mapping.
 - Server functions return `ActionResult` (`{ ok, error }`) for recoverable failures instead of throwing; why: the UI shows the message as a toast.
 - Uploaded files are turned into text in the browser (`src/lib/extract-file.ts`), and only text is sent and stored; why: keeps uploads small and the server free of file parsers.
-- A reloaded question that was already answered is kept with `replaced = true`, never deleted; why: the session score must count every answer.
+- A reloaded question is kept with `replaced = true`, never deleted, answered or not; why: the session score must count every answer and new versions must avoid every earlier wording.
+- Maths is stored as LaTeX in `\( \)` / `\[ \]` inside question text and shown through `MathText` (KaTeX); why: one renderer, and dollar signs stay usable as currency.
 - Reads use the browser Lovable Cloud client via `src/lib/study-queries.ts`; writes that need AI use server functions in `src/lib/study.functions.ts`.
 - Signed-in pages live under `src/routes/_authenticated/`; the signed-in home is `/dashboard`.

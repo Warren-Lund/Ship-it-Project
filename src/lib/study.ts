@@ -32,6 +32,12 @@ export function isExactMatch(answer: string, correct: string): boolean {
   return normalizeAnswer(answer) !== "" && normalizeAnswer(answer) === normalizeAnswer(correct);
 }
 
+/** True when a new version's wording matches a version the student has already been shown. */
+export function isRepeatPrompt(prompt: string, earlier: string[]): boolean {
+  const fresh = normalizeAnswer(prompt);
+  return earlier.some((p) => normalizeAnswer(p) === fresh);
+}
+
 export type TopicScore = { topic: string; correct: number; answered: number };
 
 /** Score per topic, counting every answered question (reloaded ones included). */

@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Check, Loader2, RefreshCw, X } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
+import { MathText } from "@/components/MathText";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -89,7 +90,7 @@ export function QuestionCard({ question, sessionId }: { question: QuestionRow; s
       </div>
 
       <h3 id={`q-${question.id}`} className="mt-3 text-lg leading-snug font-medium text-foreground">
-        {question.prompt}
+        <MathText text={question.prompt} />
       </h3>
 
       <form onSubmit={handleSubmit} className="mt-4 space-y-4">
@@ -115,7 +116,7 @@ export function QuestionCard({ question, sessionId }: { question: QuestionRow; s
                     isWrongPick && "border-destructive bg-destructive-soft",
                   )}
                 >
-                  <span className="min-w-0">{option}</span>
+                  <span className="min-w-0"><MathText text={option} /></span>
                   {isRight && <Check className="size-4 shrink-0 text-success" aria-label="Correct answer" />}
                   {isWrongPick && <X className="size-4 shrink-0 text-destructive" aria-label="Your answer" />}
                 </button>
@@ -125,7 +126,7 @@ export function QuestionCard({ question, sessionId }: { question: QuestionRow; s
         ) : answered ? (
           <p className="rounded-xl border border-border bg-secondary px-4 py-3 text-sm">
             <span className="font-medium">Your answer: </span>
-            {question.user_answer}
+            <MathText text={question.user_answer ?? ""} />
           </p>
         ) : question.type === "fill_blank" ? (
           <Input
@@ -164,14 +165,14 @@ export function QuestionCard({ question, sessionId }: { question: QuestionRow; s
               )}
               {question.is_correct ? "Correct" : "Not quite"}
             </p>
-            {question.feedback && <p className="mt-1">{question.feedback}</p>}
+            {question.feedback && <p className="mt-1"><MathText text={question.feedback} /></p>}
             {(!question.is_correct || !isChoice) && (
               <p className="mt-1">
                 <span className="font-medium">Answer: </span>
-                {question.correct_answer}
+                <MathText text={question.correct_answer} />
               </p>
             )}
-            {question.explanation && <p className="mt-1 text-muted-foreground">{question.explanation}</p>}
+            {question.explanation && <p className="mt-1 text-muted-foreground"><MathText text={question.explanation} /></p>}
           </div>
         ) : (
           <Button type="submit" disabled={busy || !answer.trim()}>
