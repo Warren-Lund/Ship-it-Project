@@ -7,7 +7,7 @@ When generating the website, Lovable automatically suggested recommendations tha
 ## What it Got Wrong 
 ### Failure 1: Refreshing a question gave repeats
 - **What I asked for:** a refresh button for each question that gives a variation of the
-  question, for as long as the user wanted. Initial Prompt: "You can then reload each question to give you a variation of the question that tests over the same topic.
+  question, for as long as the user wanted. Initial Prompt: "You can then reload each question to give you a variation of the question that tests the same topic.
 - **What it gave me:** a button that worked at first but produced a
   duplicate question after about 3 to 5 refreshes. 
 - **Why it was wrong:** The question "When evaluating ∫ sin³(x)cos⁴(x) dx using the substitution u = cos(x), which integral results?" was repeated under the topic "Trig Integrals" after 2-3 refreshes.
@@ -26,4 +26,4 @@ When generating the website, Lovable automatically suggested recommendations tha
 I had to ensure the questions generated reflected the content uploaded, were of a sufficient difficulty, and had the correct answers displayed every time. I uploaded different content types of multiple subjects and answered questions of each to double check the AI and ensure that everything operates smoothly. 
 
 ## What I'd do Differently 
-I would have done more research to try and find AI-websites that don't make you pay to use the website after a short period. I had to wait for my credits to refresh, which made building the Study Guide take a long time. 
+I would have done more research to try and find AI-websites that don't make you pay to use the website after a short period. I had to wait for my credits to refresh, which made building the Study Guide take a long time. I should have put more attention to detail in the initial prompt, to ensure the product doesn't have any mistakes which svaes time and credits. 
