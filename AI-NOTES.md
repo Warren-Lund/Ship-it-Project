@@ -1,5 +1,5 @@
 ## Tools I Used
-I used Claude to help with the blueprint and planning for the project. I used the AI-powered website Lovable to create my study guide using a long prompt. 
+I used Claude to help with the blueprint and planning for the project. I used the AI-powered website Lovable to create my study guide using a long prompt, which is responsible for all of the code in the project. 
 
 ## What it Got Right
 When generating the website, Lovable automatically suggested recommendations that I approved, such as the sign-in feature, which is a strong feature. The overall product and design of the website are smooth and easy to navigate. The questions generated are related and relevant to the topic and are the appropriate difficulty for learning to take place.
